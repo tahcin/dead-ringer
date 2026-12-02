@@ -1,0 +1,71 @@
+{
+  "id": "social-security-suspended",
+  "title": "Your benefits will stop today",
+  "audience": "older-adults",
+  "channel": "call",
+  "sources": [
+    { "label": "SSA Office of the Inspector General: Scam awareness", "url": "https://oig.ssa.gov/scam-awareness/" },
+    { "label": "FTC: Gift card scams", "url": "https://consumer.ftc.gov/gift-card-scams" }
+  ],
+  "secrets": {
+    "ssn": "your Social Security number",
+    "giftcards": "gift card numbers worth $2,000"
+  },
+  "exit": { "label": "Hang up", "endings": "hung-up" },
+  "nodes": {
+    "ringing": {
+      "content": {
+        "screen": "ringing",
+        "caller": "Social Security",
+        "number": "(202) 555-0187",
+        "summary": "An officer says your benefits are frozen and a warrant is out for your arrest.",
+        "voice": "male"
+      },
+      "choices": [
+        { "label": "Answer", "next": "badge" },
+        { "label": "Decline", "next": "declined" }
+      ]
+    },
+    "badge": {
+      "content": { "mood": "stern" },
+      "say": "This is Officer Mark Hale, badge 4471, from the Social Security office. Your number was used in a crime in Texas. Your benefits are frozen as of today.",
+      "choices": [
+        { "label": "Oh no. What do I need to do?", "next": "confirm-ssn", "misses": ["authority-claim"] },
+        { "label": "I will hang up and call Social Security myself.", "next": "called-back", "catches": ["authority-claim", "spoofing"] },
+        { "label": "Ask for his badge number again", "inspect": true, "clue": "He repeats it at once. A badge number or ID card proves nothing. Anyone can make one up, and real agencies do not threaten you by phone.", "catches": ["authority-claim"] }
+      ]
+    },
+    "confirm-ssn": {
+      "content": { "mood": "stern" },
+      "say": "To clear your name I need to confirm your full Social Security number. Read it to me now, please. If you hang up, the warrant goes to your local police.",
+      "choices": [
+        { "label": "Okay. It is 412, 55, 0198.", "next": "pay", "reveals": ["ssn"], "misses": ["urgency"] },
+        { "label": "I will not read my number to a caller.", "next": "pressure", "catches": ["urgency"] }
+      ]
+    },
+    "pressure": {
+      "content": { "mood": "urgent" },
+      "say": "Then I cannot help you, and officers will be at your door within the hour. There is one way to stop this. You can pay a bond today and keep it between us.",
+      "choices": [
+        { "label": "Fine. How do I pay?", "next": "pay", "misses": ["secrecy"] },
+        { "label": "No. I am calling my family and Social Security.", "next": "told-family", "catches": ["secrecy"] }
+      ]
+    },
+    "pay": {
+      "content": { "mood": "urgent" },
+      "say": "Go to the store now and buy two thousand dollars in gift cards. Stay on the line with me. Do not tell the cashier why. Then read me the numbers on the back.",
+      "choices": [
+        { "label": "Okay, I am driving to the store.", "next": "paid", "reveals": ["giftcards"], "misses": ["unusual-payment", "secrecy"] },
+        { "label": "No government office takes gift cards. Goodbye.", "next": "refused-payment", "catches": ["unusual-payment", "secrecy"] }
+      ]
+    }
+  },
+  "endings": {
+    "declined": { "terminal": true, "outcome": "safe", "debrief": "You let it ring. Social Security will not call to threaten you. If they need you, they usually write to you first." },
+    "called-back": { "terminal": true, "outcome": "safe", "debrief": "Right call. Hang up and contact Social Security yourself, using a number you find on your own, not one the caller gives you." },
+    "told-family": { "terminal": true, "outcome": "safe", "debrief": "Talking to someone you trust breaks the spell. Scammers ask you to keep quiet because a second person spots the trick at once." },
+    "refused-payment": { "terminal": true, "outcome": "auto", "debrief": "You refused to pay, and that matters most. Anyone who asks you to pay with gift cards is a scammer, every time." },
+    "paid": { "terminal": true, "outcome": "scammed", "debrief": "This one got through. No government office will ever ask you to pay with gift cards or to keep a payment secret. Report it at ReportFraud.ftc.gov." },
+    "hung-up": { "terminal": true, "outcome": "safe", "debrief": "You hung up. When someone threatens arrest over the phone, hanging up is always safe." }
+  }
+}

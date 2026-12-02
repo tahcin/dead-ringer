@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run skeleton tests on save",
+      "description": "When the agent edits engine, validator or debrief code, run the unit and property-based tests so a broken invariant is reported immediately.",
+      "trigger": "PostFileSave",
+      "matcher": "skeleton/(src|tests)/.*\\.ts$",
+      "action": { "type": "command", "command": "npm -s -w skeleton test -- --reporter=dot 2>&1 | tail -n 40" },
+      "timeout": 120
+    }
+  ]
+}

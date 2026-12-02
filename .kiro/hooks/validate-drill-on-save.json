@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Validate drill on save",
+      "description": "Whenever the agent writes a drill file, run the Dead Ringer validator on it. A non-zero exit sends the errors back to the agent so it fixes the drill before moving on.",
+      "trigger": "PostFileSave",
+      "matcher": "drills/.*\\.json$",
+      "action": { "type": "command", "command": "node scripts/hooks/validate-saved-drill.mjs" },
+      "timeout": 60
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "dead-ringer",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A skeleton template for scam-rehearsal drills, with two apps built on it: Last Call and Haunted Inbox.",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "skeleton",
+    "apps/*"
+  ],
+  "scripts": {
+    "test": "npm -w skeleton test",
+    "validate": "node --experimental-strip-types skeleton/src/validator/cli.ts",
+    "build": "npm -w skeleton run typecheck && npm -w apps/last-call run build && npm -w apps/haunted-inbox run build && node scripts/assemble-site.mjs",
+    "deploy": "npm run build && npx wrangler deploy"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "fast-check": "^4.11.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^3.2.7"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

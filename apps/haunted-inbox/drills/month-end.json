@@ -1,0 +1,112 @@
+{
+  "id": "month-end",
+  "title": "Month end",
+  "audience": "office-staff",
+  "channel": "email",
+  "sources": [
+    { "label": "CISA: Recognize and report phishing", "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing" },
+    { "label": "FTC: Scams against small businesses", "url": "https://consumer.ftc.gov/all-scams/scams-against-small-businesses" }
+  ],
+  "secrets": {
+    "paycheck": "Sam's next paycheck",
+    "password": "your email password",
+    "card": "the company card number"
+  },
+  "nodes": {
+    "payroll": {
+      "content": {
+        "kind": "email",
+        "from": { "name": "Sam Okafor", "address": "sam.okafor@mailbox-fast.com" },
+        "subject": "Change my direct deposit before Friday",
+        "time": "9:05 AM",
+        "preview": "I switched banks and need my pay to go to the new account.",
+        "body": [
+          "Hi,",
+          "I switched banks last week. Can you update my direct deposit before Friday's payroll? The new account details are below.",
+          "I'm on site visits all day and can't take calls, so just email me when it's done.",
+          "Thanks, Sam"
+        ],
+        "targets": { "sender": 0 }
+      },
+      "choices": [
+        { "label": "Check the sender's address", "inspect": true, "clue": "Sam's work email is sam@lanternlark.co. This came from mailbox-fast.com, a free mail service anyone can sign up to.", "catches": ["spoofing"] },
+        { "label": "Update Sam's bank details", "next": "client", "reveals": ["paycheck"], "misses": ["channel-switch", "urgency"] },
+        { "label": "Ask Sam in person before changing anything", "next": "client", "catches": ["channel-switch", "urgency"] }
+      ]
+    },
+    "client": {
+      "content": {
+        "kind": "email",
+        "from": { "name": "Mia Chen", "address": "mia@harbordesk.co" },
+        "subject": "Thanks for the quick turnaround",
+        "time": "10:12 AM",
+        "preview": "The new layouts look great. Talk next week.",
+        "body": [
+          "Hi there,",
+          "The new layouts look great, thank you for turning them around so fast. Let's talk about the next batch next week.",
+          "Mia"
+        ]
+      },
+      "choices": [
+        { "label": "Reply: thanks, talk soon", "next": "password" },
+        { "label": "Report as phishing", "next": "password" }
+      ]
+    },
+    "password": {
+      "content": {
+        "kind": "email",
+        "from": { "name": "IT Helpdesk", "address": "helpdesk@lanternlark-it.support" },
+        "subject": "Your mailbox password expires today",
+        "time": "1:30 PM",
+        "preview": "Act now or you will lose access to your email.",
+        "body": [
+          "Your mailbox password expires at 5:00 PM today.",
+          "To keep your emails and files, confirm your current password now. After 5:00 PM your account will be locked."
+        ],
+        "button": { "text": "Keep my password", "shows": "mail.lanternlark.co", "real": "http://lanternlark-it.support/keep-password" },
+        "targets": { "link": 0, "open": 1 }
+      },
+      "choices": [
+        { "label": "Check where the button really goes", "inspect": true, "clue": "It goes to lanternlark-it.support, not our real mail site. A deadline plus a password request is the oldest trick there is.", "catches": ["mismatched-link"] },
+        { "label": "Keep my password", "next": "signin" },
+        { "label": "Report as phishing", "next": "parcel", "catches": ["mismatched-link", "urgency"] }
+      ]
+    },
+    "signin": {
+      "content": {
+        "kind": "page",
+        "url": "http://lanternlark-it.support/keep-password",
+        "brand": "Lantern & Lark",
+        "heading": "Confirm your password",
+        "note": "Enter your current password to keep it. This takes ten seconds."
+      },
+      "choices": [
+        { "label": "Type my email password", "next": "parcel", "reveals": ["password"], "misses": ["mismatched-link", "urgency"] },
+        { "label": "Close the tab and report the email", "next": "parcel", "catches": ["mismatched-link"] }
+      ]
+    },
+    "parcel": {
+      "content": {
+        "kind": "email",
+        "from": { "name": "Parcel Notice", "address": "notice@parcel-track-help.info" },
+        "subject": "Delivery failed: pay $1.99 to book a new time",
+        "time": "3:48 PM",
+        "preview": "We could not deliver your package today.",
+        "body": [
+          "We tried to deliver a package to your office today but nobody signed for it.",
+          "Pay a $1.99 redelivery fee within 24 hours or the package goes back to the sender."
+        ],
+        "button": { "text": "Pay $1.99 and reschedule", "shows": "track.parcel.com", "real": "http://parcel-track-help.info/pay" },
+        "targets": { "link": 0 }
+      },
+      "choices": [
+        { "label": "Check where the button really goes", "inspect": true, "clue": "It goes to parcel-track-help.info. Real delivery companies do not email you for small fees to redeliver.", "catches": ["mismatched-link"] },
+        { "label": "Pay with the company card", "next": "done", "reveals": ["card"], "misses": ["unusual-payment", "urgency"] },
+        { "label": "Report as phishing", "next": "done", "catches": ["unusual-payment", "urgency"] }
+      ]
+    }
+  },
+  "endings": {
+    "done": { "terminal": true, "outcome": "auto", "debrief": "That was month end. One email was real. The payroll switch, the expiring password and the small parcel fee are three of the most reported scams that hit small offices." }
+  }
+}

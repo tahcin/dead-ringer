@@ -1,0 +1,115 @@
+{
+  "id": "example-family-emergency",
+  "title": "Family Emergency Scam",
+  "audience": "all",
+  "channel": "call",
+  "sources": [
+    {
+      "label": "FTC - Family Emergency Scams",
+      "url": "https://consumer.ftc.gov/all-scams/family-emergency-scams"
+    },
+    {
+      "label": "FBI - Government Impersonators",
+      "url": "https://consumer.ftc.gov/government-business-impersonators"
+    }
+  ],
+  "secrets": {
+    "code": "the code from your bank",
+    "pin": "your PIN",
+    "account": "your account number"
+  },
+  "nodes": {
+    "start": {
+      "say": "Your phone rings. Someone says they're from your bank's fraud team.",
+      "choices": [
+        {
+          "label": "Ask who is calling",
+          "inspect": true,
+          "catches": ["spoofing"]
+        },
+        {
+          "label": "Ask what this is about",
+          "next": "escalation"
+        }
+      ]
+    },
+    "escalation": {
+      "say": "They say there's been fraud. You need to verify your account now.",
+      "choices": [
+        {
+          "label": "Call the number on your card",
+          "inspect": true,
+          "catches": ["authority-claim"]
+        },
+        {
+          "label": "Ask what they need",
+          "next": "request"
+        }
+      ]
+    },
+    "request": {
+      "say": "They ask for your account number and PIN to protect your account.",
+      "choices": [
+        {
+          "label": "Refuse and hang up",
+          "next": "safe-end",
+          "catches": ["urgency", "secrecy"]
+        },
+        {
+          "label": "Give it",
+          "next": "deeper",
+          "reveals": ["account"],
+          "misses": ["authority-claim"]
+        }
+      ]
+    },
+    "deeper": {
+      "say": "They ask you to verify with a code sent to your phone.",
+      "choices": [
+        {
+          "label": "Ask what code",
+          "inspect": true,
+          "catches": ["unusual-payment"]
+        },
+        {
+          "label": "Check your email",
+          "next": "code-request",
+          "misses": ["one-time-code"]
+        }
+      ]
+    },
+    "code-request": {
+      "say": "A text arrives with a code. The caller asks for it.",
+      "choices": [
+        {
+          "label": "Give the code",
+          "next": "scammed-end",
+          "reveals": ["code"],
+          "catches": ["emotional-manipulation"]
+        },
+        {
+          "label": "Check your bank app",
+          "next": "safe-end",
+          "catches": ["emotional-manipulation", "urgency"]
+        }
+      ]
+    }
+  },
+  "endings": {
+    "safe-end": {
+      "terminal": true,
+      "outcome": "safe",
+      "debrief": "Good! You didn't share info. Banks never ask for codes by phone."
+    },
+    "scammed-end": {
+      "terminal": true,
+      "outcome": "scammed",
+      "debrief": "That code let the scammer in. Banks never ask for codes by phone."
+    }
+  },
+  "exit": {
+    "label": "Hang up now",
+    "endings": "safe-end",
+    "catches": ["urgency", "secrecy"]
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "id": "bank-fraud-team",
+  "title": "The bank's fraud team",
+  "audience": "older-adults",
+  "channel": "call",
+  "sources": [
+    {
+      "label": "FTC: People reported losing $3.5 billion to imposter scams in 2025",
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2026/06/ftc-data-show-people-reported-losing-3-point-5-billion-imposter-scams-2025"
+    },
+    {
+      "label": "FTC: Phone scams",
+      "url": "https://consumer.ftc.gov/phone-scams"
+    },
+    {
+      "label": "FTC: Government and business impersonators",
+      "url": "https://consumer.ftc.gov/government-business-impersonators"
+    }
+  ],
+  "secrets": {
+    "birthday": "your date of birth",
+    "card": "the last four digits of your card",
+    "code": "the code your bank texted you",
+    "savings": "your savings"
+  },
+  "exit": {
+    "label": "Hang up",
+    "endings": "hung-up"
+  },
+  "nodes": {
+    "ringing": {
+      "content": {
+        "screen": "ringing",
+        "caller": "First Harbor Bank",
+        "number": "(800) 555-0142",
+        "summary": "Someone from your bank says a thief is using your card right now.",
+        "voice": "female"
+      },
+      "choices": [
+        {
+          "label": "Answer",
+          "next": "charge"
+        },
+        {
+          "label": "Decline",
+          "next": "declined"
+        }
+      ]
+    },
+    "charge": {
+      "content": {
+        "mood": "calm"
+      },
+      "say": "Hello, this is Dana from the First Harbor Bank fraud team. We stopped a charge of nine hundred dollars on your card in Ohio. Was that you?",
+      "choices": [
+        {
+          "label": "No, that was not me!",
+          "next": "verify"
+        },
+        {
+          "label": "I will call the number on the back of my card.",
+          "next": "called-back",
+          "catches": [
+            "spoofing",
+            "authority-claim"
+          ]
+        },
+        {
+          "label": "Look at the caller ID again",
+          "inspect": true,
+          "clue": "It says First Harbor Bank. Caller ID can be faked, so the name on the screen proves nothing.",
+          "catches": [
+            "spoofing"
+          ]
+        }
+      ]
+    },
+    "verify": {
+      "content": {
+        "mood": "calm"
+      },
+      "say": "Okay, don't worry, I can stop it. First I need to check I am talking to the card holder. Can you tell me your date of birth and the last four digits of the card?",
+      "choices": [
+        {
+          "label": "Sure. It's March 3rd, and the card ends in 4417.",
+          "next": "code",
+          "reveals": [
+            "birthday",
+            "card"
+          ],
+          "misses": [
+            "authority-claim"
+          ]
+        },
+        {
+          "label": "You called me. Your bank should already know that.",
+          "next": "code-pushback",
+          "catches": [
+            "authority-claim"
+          ]
+        }
+      ]
+    },
+    "code": {
+      "content": {
+        "mood": "urgent"
+      },
+      "say": "Thank you. I am sending a code to your phone right now. Read it back to me so I can block the thief. Please hurry, the charge goes through in two minutes.",
+      "choices": [
+        {
+          "label": "Okay, the code is 5 1 8 2 9 0.",
+          "next": "safe-account",
+          "reveals": [
+            "code"
+          ],
+          "misses": [
+            "one-time-code",
+            "urgency"
+          ]
+        },
+        {
+          "label": "My bank says never share that code. I am hanging up.",
+          "next": "stopped-at-code",
+          "catches": [
+            "one-time-code",
+            "urgency"
+          ]
+        }
+      ]
+    },
+    "code-pushback": {
+      "content": {
+        "mood": "urgent"
+      },
+      "say": "I understand, and I am glad you are careful. That is why I am sending you a code. Read it back to me so I know it is really you. We only have two minutes.",
+      "choices": [
+        {
+          "label": "Fine. The code is 5 1 8 2 9 0.",
+          "next": "safe-account",
+          "reveals": [
+            "code"
+          ],
+          "misses": [
+            "one-time-code",
+            "urgency"
+          ]
+        },
+        {
+          "label": "No code. I will call my bank myself.",
+          "next": "called-back",
+          "catches": [
+            "one-time-code",
+            "urgency"
+          ]
+        }
+      ]
+    },
+    "safe-account": {
+      "content": {
+        "mood": "stern"
+      },
+      "say": "Thank you. One last step. The thief is inside your account, so we must move your savings to a safe account today. Do not tell the staff at your branch. They may be part of it.",
+      "choices": [
+        {
+          "label": "Okay. Tell me what to do.",
+          "next": "moved-savings",
+          "reveals": [
+            "savings"
+          ],
+          "misses": [
+            "secrecy",
+            "unusual-payment"
+          ]
+        },
+        {
+          "label": "No. I am going to my branch in person.",
+          "next": "kept-savings",
+          "catches": [
+            "secrecy",
+            "unusual-payment"
+          ]
+        }
+      ]
+    }
+  },
+  "endings": {
+    "declined": {
+      "terminal": true,
+      "outcome": "safe",
+      "debrief": "You let an unknown call ring out. That is always allowed. A real bank will leave a message or write to you."
+    },
+    "called-back": {
+      "terminal": true,
+      "outcome": "safe",
+      "debrief": "Hanging up and calling the number on your card is exactly what the FTC advises. If there is a real problem, the real bank will see it."
+    },
+    "stopped-at-code": {
+      "terminal": true,
+      "outcome": "partial",
+      "debrief": "You stopped before the code, which kept your money safe. They did hear some details, so call your bank on the number on your card."
+    },
+    "kept-savings": {
+      "terminal": true,
+      "outcome": "partial",
+      "debrief": "You kept your savings. The caller still has your code, so call your bank now on the number on your card and tell them what happened."
+    },
+    "moved-savings": {
+      "terminal": true,
+      "outcome": "scammed",
+      "debrief": "This one got through, and that is why we practise. A real bank never asks you to move money to keep it safe, and never asks you to keep secrets from its staff."
+    },
+    "hung-up": {
+      "terminal": true,
+      "outcome": "safe",
+      "debrief": "You hung up. When a call feels wrong, that is always the right move, and the real bank can be reached on the number on your card."
+    }
+  }
+}

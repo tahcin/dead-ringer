@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Official sources are read-only",
+      "description": "Block any agent write inside sources/. Those files are verbatim copies of FTC, CISA and SSA alerts that every drill cites, so they must never be edited.",
+      "trigger": "PreToolUse",
+      "matcher": "write",
+      "action": { "type": "command", "command": "node scripts/hooks/guard-sources.mjs" },
+      "timeout": 10
+    }
+  ]
+}

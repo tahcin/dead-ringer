@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Quality gate when the agent stops",
+      "description": "Before a turn ends, typecheck the skeleton, run every test and validate every drill. If anything fails, exit 1 so Kiro starts another turn with the failure as the reason.",
+      "trigger": "Stop",
+      "action": { "type": "command", "command": "node scripts/hooks/quality-gate.mjs" },
+      "timeout": 180
+    }
+  ]
+}

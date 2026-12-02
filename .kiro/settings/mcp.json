@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "drill-lab": {
+      "command": "node",
+      "args": ["skeleton/src/mcp/server.ts"],
+      "env": {},
+      "disabled": false
+    }
+  }
+}

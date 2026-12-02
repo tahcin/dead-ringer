@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Drill inventory at session start",
+      "description": "Give the agent the current list of drills per app and which red flags each app does not cover yet, so new drills fill real gaps instead of repeating old ones.",
+      "trigger": "SessionStart",
+      "action": { "type": "command", "command": "node scripts/hooks/drill-inventory.mjs" },
+      "timeout": 30
+    }
+  ]
+}

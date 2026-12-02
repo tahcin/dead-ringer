@@ -1,0 +1,281 @@
+{
+  "id": "monday-morning",
+  "title": "Monday morning",
+  "audience": "office-staff",
+  "channel": "email",
+  "sources": [
+    {
+      "label": "CISA: Recognize and report phishing",
+      "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+    },
+    {
+      "label": "FTC: Scams against small businesses",
+      "url": "https://consumer.ftc.gov/all-scams/scams-against-small-businesses"
+    },
+    {
+      "label": "FTC: Gift card scams",
+      "url": "https://consumer.ftc.gov/gift-card-scams"
+    }
+  ],
+  "secrets": {
+    "giftcards": "$1,000 in gift card codes",
+    "password": "your email password",
+    "payment": "the $8,400 supplier payment"
+  },
+  "nodes": {
+    "lunch": {
+      "content": {
+        "kind": "email",
+        "from": {
+          "name": "Priya Raman",
+          "address": "priya@lanternlark.co"
+        },
+        "subject": "Team lunch on Thursday",
+        "time": "8:52 AM",
+        "preview": "Booking the usual place for 12:30.",
+        "body": [
+          "Morning all,",
+          "I'm booking the usual place for Thursday at 12:30. Reply if you're in so I can give them a number.",
+          "Priya"
+        ]
+      },
+      "choices": [
+        {
+          "label": "Reply: count me in",
+          "next": "ceo"
+        },
+        {
+          "label": "Report as phishing",
+          "next": "ceo"
+        }
+      ]
+    },
+    "ceo": {
+      "content": {
+        "kind": "email",
+        "from": {
+          "name": "Dan Mercer",
+          "address": "dan.mercer.ceo@gmail.com"
+        },
+        "realSender": "lanternlark.co",
+        "subject": "Quick favour, are you at your desk?",
+        "time": "9:14 AM",
+        "preview": "I'm stuck in meetings and need your help with something.",
+        "body": [
+          "Hi,",
+          "I'm stuck in back to back meetings and need a favour. Please buy five $200 gift cards for some client thank you gifts and email me photos of the codes in the next hour.",
+          "Keep this between us for now. It's a surprise for the team.",
+          "Dan",
+          "Sent from my phone"
+        ],
+        "targets": {
+          "sender": 0
+        }
+      },
+      "choices": [
+        {
+          "label": "Check the sender's address",
+          "inspect": true,
+          "clue": "The name says Dan Mercer, but the address is dan.mercer.ceo@gmail.com. Our company mail ends in @lanternlark.co.",
+          "catches": [
+            "spoofing"
+          ]
+        },
+        {
+          "label": "Buy the cards and send the codes",
+          "next": "docs",
+          "reveals": [
+            "giftcards"
+          ],
+          "misses": [
+            "unusual-payment",
+            "secrecy",
+            "urgency"
+          ]
+        },
+        {
+          "label": "Report as phishing",
+          "next": "docs",
+          "catches": [
+            "unusual-payment",
+            "secrecy",
+            "urgency"
+          ]
+        }
+      ]
+    },
+    "docs": {
+      "content": {
+        "kind": "email",
+        "from": {
+          "name": "DocShare",
+          "address": "no-reply@docshare-secure.top"
+        },
+        "subject": "Ana Ortiz shared \"Q4 invoice.pdf\" with you",
+        "time": "10:03 AM",
+        "preview": "You have a new document waiting.",
+        "body": [
+          "Ana Ortiz shared a document with you.",
+          "Q4 invoice.pdf",
+          "This link expires in 24 hours."
+        ],
+        "button": {
+          "text": "Open document",
+          "shows": "docs.lanternlark.co",
+          "real": "http://lanternlark-login.verify-docs.top/auth"
+        },
+        "targets": {
+          "link": 0,
+          "open": 1
+        }
+      },
+      "choices": [
+        {
+          "label": "Check where the button really goes",
+          "inspect": true,
+          "clue": "The button goes to lanternlark-login.verify-docs.top. That is not our company's site, even though our name is in it.",
+          "catches": [
+            "mismatched-link"
+          ]
+        },
+        {
+          "label": "Open the document",
+          "next": "login"
+        },
+        {
+          "label": "Report as phishing",
+          "next": "printer",
+          "catches": [
+            "mismatched-link"
+          ]
+        }
+      ]
+    },
+    "login": {
+      "content": {
+        "kind": "page",
+        "url": "http://lanternlark-login.verify-docs.top/auth",
+        "brand": "Lantern & Lark",
+        "heading": "Sign in to view this document",
+        "note": "Your session has expired. Enter your email password to continue."
+      },
+      "choices": [
+        {
+          "label": "Type my email password",
+          "next": "printer",
+          "reveals": [
+            "password"
+          ],
+          "misses": [
+            "mismatched-link"
+          ]
+        },
+        {
+          "label": "Close the tab and report the email",
+          "next": "printer",
+          "catches": [
+            "mismatched-link"
+          ]
+        }
+      ]
+    },
+    "printer": {
+      "content": {
+        "kind": "email",
+        "from": {
+          "name": "Lantern & Lark IT",
+          "address": "it@lanternlark.co"
+        },
+        "subject": "Second floor printer is fixed",
+        "time": "11:20 AM",
+        "preview": "Thanks for your patience last week.",
+        "body": [
+          "Hi everyone,",
+          "The printer on the second floor is working again. Thanks for your patience last week.",
+          "IT"
+        ]
+      },
+      "choices": [
+        {
+          "label": "Archive it",
+          "next": "supplier"
+        },
+        {
+          "label": "Report as phishing",
+          "next": "supplier"
+        }
+      ]
+    },
+    "supplier": {
+      "content": {
+        "kind": "email",
+        "from": {
+          "name": "Copperline Supplies",
+          "address": "accounts@copperline-supplies.co"
+        },
+        "realSender": "copperlinesupplies.co",
+        "subject": "Updated bank details for December invoice",
+        "time": "2:41 PM",
+        "preview": "We have moved to a new bank. Please update your records.",
+        "body": [
+          "Hello,",
+          "We have moved to a new bank. Please send this month's payment of $8,400 to the new account in the attached file, and update your records.",
+          "Our phone lines are down this week, so please reply by email only.",
+          "Kind regards,",
+          "Accounts, Copperline Supplies"
+        ],
+        "attachment": {
+          "name": "New_bank_details.pdf.zip",
+          "size": "48 KB"
+        },
+        "targets": {
+          "sender": 0,
+          "attachment": 1
+        }
+      },
+      "choices": [
+        {
+          "label": "Check the sender's address",
+          "inspect": true,
+          "clue": "It says copperline-supplies.co. Our records say copperlinesupplies.co, with no dash. One character is enough to fool people.",
+          "catches": [
+            "spoofing"
+          ]
+        },
+        {
+          "label": "Look closely at the attachment",
+          "inspect": true,
+          "clue": "New_bank_details.pdf.zip is a zip file pretending to be a PDF. Zip files from unexpected senders can hide malware.",
+          "catches": [
+            "unexpected-attachment"
+          ]
+        },
+        {
+          "label": "Update the bank details and pay",
+          "next": "end-of-day",
+          "reveals": [
+            "payment"
+          ],
+          "misses": [
+            "channel-switch",
+            "urgency"
+          ]
+        },
+        {
+          "label": "Call Copperline on the number in our records",
+          "next": "end-of-day",
+          "catches": [
+            "channel-switch"
+          ]
+        }
+      ]
+    }
+  },
+  "endings": {
+    "end-of-day": {
+      "terminal": true,
+      "outcome": "auto",
+      "debrief": "That was your Monday inbox. Two of the five emails were genuine. The other three are the most common ways small offices lose money, according to the FTC and CISA."
+    }
+  }
+}

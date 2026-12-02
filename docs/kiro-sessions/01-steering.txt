@@ -1,0 +1,31 @@
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Create steering directory
+[tool] status: InProgress
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+I'll finish creating the remaining two steering files.
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Now I'll create the final steering file — the drills style guide.
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+All four steering files are created:
+
+- `.kiro/steering/product.md` — purpose, users, principles, quality bar
+- `.kiro/steering/tech.md` — stack, commands, conventions, testing approach
+- `.kiro/steering/structure.md` — workspace layout with file-level annotations
+- `.kiro/steering/drills.md` — drill content style guide (fileMatch: `**/drills/**/*.json`)
+
+The first three use `inclusion: always` so they load in every session. The drills guide activates only when editing drill JSON files.
