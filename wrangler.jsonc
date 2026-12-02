@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "dead-ringer",
+  "account_id": "4627bf18a59329110c2a7a42c5562620",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",

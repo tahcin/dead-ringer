@@ -33,7 +33,7 @@ npm run build            # build all apps
 - **Unit tests**: every exported function in `skeleton/` has at least one test.
 - **Property-based tests (fast-check)**: use for the state-machine engine and the validator logic. Key properties to verify:
   - Applying any valid choice to any valid state always produces a valid state.
-  - Every run either reaches a terminal node or the engine returns an error — it never loops forever.
+  - Every run either reaches a terminal node or the engine returns an error - it never loops forever.
   - The debrief function is total: it returns a result for every possible run outcome without throwing.
   - The validator rejects any drill that violates the schema, has unreachable nodes, or has a cycle with no exit.
 - **Drill content**: the validator itself is the acceptance test for all drill JSON files.

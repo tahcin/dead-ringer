@@ -14,7 +14,7 @@ app/
 │   │   ├── engine.ts             # pure state-machine: startRun, applyChoice, endRun
 │   │   ├── debrief.ts            # turns a RunResult into plain sentences with source links
 │   │   ├── taxonomy.ts           # red-flag definitions; each entry has id, name, explanation, source URL
-│   │   ├── types.ts              # Drill, Node, Choice, RunState, RunResult, RedFlag — all shared types
+│   │   ├── types.ts              # Drill, Node, Choice, RunState, RunResult, RedFlag - all shared types
 │   │   ├── speech.ts             # speechSynthesis adapter: voice choice, rate, captions, graceful fallback
 │   │   ├── progress.ts           # localStorage adapter: record completed drills and best outcomes
 │   │   └── validator/

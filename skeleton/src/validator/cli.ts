@@ -1,8 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { parseSchema, checkRefs, checkReachability, checkNoExitCycles, checkSafeEnding, checkTaxonomy, checkSecretRefs, checkLength, checkReadability, checkSources, checkExit } from "./rules.ts";
-import { BASE_TAXONOMY } from "../taxonomy.ts";
+import { validateRaw } from "./validate.ts";
 import type { ValidationError, ValidatorJsonOutput, Drill } from "../types.ts";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -62,37 +61,7 @@ function validateDrill(filePath: string): ValidationError[] {
     return errors;
   }
 
-  // Run all validator rules
-  const schemaResult = parseSchema(raw);
-  if (Array.isArray(schemaResult)) {
-    // Schema errors; set file path
-    for (const err of schemaResult) {
-      err.file = filePath;
-      errors.push(err);
-    }
-    return errors; // Skip further validation if schema is invalid
-  }
-
-  const drill = schemaResult.drill;
-
-  // Run all rules in order
-  const rules = [
-    () => checkRefs(drill, filePath),
-    () => checkReachability(drill, filePath),
-    () => checkNoExitCycles(drill, filePath),
-    () => checkSafeEnding(drill, filePath),
-    () => checkTaxonomy(drill, BASE_TAXONOMY, filePath),
-    () => checkSecretRefs(drill, filePath),
-    () => checkLength(drill, filePath),
-    () => checkReadability(drill, filePath, 8.0),
-    () => checkSources(drill, filePath),
-    () => checkExit(drill, filePath),
-  ];
-
-  for (const rule of rules) {
-    errors.push(...rule());
-  }
-
+  errors.push(...validateRaw(raw, filePath).errors);
   return errors;
 }
 

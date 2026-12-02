@@ -1,0 +1,70 @@
+{
+  "id": "grandkid-in-trouble",
+  "title": "Grandpa, it's me",
+  "audience": "older-adults",
+  "channel": "call",
+  "sources": [
+    { "label": "FTC alert, November 2026: How to spot and avoid grandkid scams", "url": "https://consumer.ftc.gov/consumer-alerts/2026/11/grandpa-i-need-your-help-how-spot-and-avoid-grandkid-scams" },
+    { "label": "FTC: Family emergency scams", "url": "https://consumer.ftc.gov/all-scams/family-emergency-scams" }
+  ],
+  "secrets": {
+    "name": "your grandson's name",
+    "giftcards": "$3,000 in gift card numbers"
+  },
+  "exit": { "label": "Hang up", "endings": "hung-up" },
+  "nodes": {
+    "ringing": {
+      "content": {
+        "screen": "ringing",
+        "caller": "Unknown number",
+        "number": "(312) 555-0163",
+        "summary": "A young voice that sounds like family says he's in trouble and begs you not to tell anyone.",
+        "voice": "male"
+      },
+      "choices": [
+        { "label": "Answer", "next": "plea" },
+        { "label": "Decline", "next": "declined" }
+      ]
+    },
+    "plea": {
+      "content": { "mood": "crying" },
+      "say": "Grandpa? It's me. I'm in big trouble. I had a car accident and the police are holding me. Please don't tell Mom, she'll be so angry.",
+      "choices": [
+        { "label": "Danny? Is that you? Are you hurt?", "next": "lawyer", "reveals": ["name"], "misses": ["emotional-manipulation"] },
+        { "label": "Which grandchild is this? Tell me your name.", "next": "dodge", "catches": ["emotional-manipulation"] },
+        { "label": "Listen closely to the voice", "inspect": true, "clue": "It sounds like him, a bit muffled and upset. A voice can be copied from a short video online, so a voice you know proves nothing on its own.", "catches": ["emotional-manipulation"] }
+      ]
+    },
+    "dodge": {
+      "content": { "mood": "crying" },
+      "say": "Grandpa, it's me, your favorite! Please, there's no time. My lawyer is here, he will tell you what to do. Just please don't tell anyone.",
+      "choices": [
+        { "label": "Okay, okay. Put him on.", "next": "lawyer", "misses": ["secrecy"] },
+        { "label": "I'm going to hang up and call your mom.", "next": "called-family", "catches": ["secrecy", "urgency"] }
+      ]
+    },
+    "lawyer": {
+      "content": { "mood": "calm" },
+      "say": "Good afternoon, sir. I'm Mr. Grant, his lawyer. Bail is three thousand dollars. It has to be paid today, or he stays in jail over the weekend.",
+      "choices": [
+        { "label": "Of course. How do I pay?", "next": "payment", "misses": ["urgency", "authority-claim"] },
+        { "label": "I'll call his parents first and call you back.", "next": "called-family", "catches": ["urgency", "authority-claim"] }
+      ]
+    },
+    "payment": {
+      "content": { "mood": "urgent" },
+      "say": "The court only takes gift cards for bail today. Buy them at any store, then read me the numbers on the back. And please keep this between us. It would shame the boy.",
+      "choices": [
+        { "label": "All right. I'm going to the store now.", "next": "paid", "reveals": ["giftcards"], "misses": ["unusual-payment", "secrecy"] },
+        { "label": "No court takes gift cards. I'm calling my son.", "next": "refused", "catches": ["unusual-payment", "secrecy"] }
+      ]
+    }
+  },
+  "endings": {
+    "declined": { "terminal": true, "outcome": "safe", "debrief": "You let an unknown number ring. If it really is family, they can leave a message, and you can call them back on the number you know." },
+    "called-family": { "terminal": true, "outcome": "safe", "debrief": "This is exactly what the FTC says to do: slow down, hang up, and call another family member to check the story. A family password helps too." },
+    "refused": { "terminal": true, "outcome": "auto", "debrief": "You refused to pay, which is what matters most. Anyone who wants bail in gift cards is a scammer, every single time." },
+    "paid": { "terminal": true, "outcome": "scammed", "debrief": "This one got through, and that is why we practise. Real courts never take gift cards, and a real grandchild in trouble never needs it kept secret." },
+    "hung-up": { "terminal": true, "outcome": "safe", "debrief": "You hung up. Then the move is to call your grandchild, or their parents, on the number you already have." }
+  }
+}

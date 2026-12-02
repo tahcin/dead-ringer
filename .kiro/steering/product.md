@@ -17,7 +17,7 @@ Dead Ringer is a fire-drill simulator for impostor scams. Users rehearse dangero
 3. **Plain language.** Every word must be understandable at grade 8 or lower.
 4. **Source every claim.** Each drill and each red flag cites an official FTC, FBI, or CISA page.
 5. **No real companies.** Banks and businesses in drills are always fictional. Government agencies appear only as the thing an impostor claims to be (consistent with what official alerts describe).
-6. **Private by design.** Progress is localStorage only — no accounts, no server, no tracking.
+6. **Private by design.** Progress is localStorage only - no accounts, no server, no tracking.
 7. **Static site.** No backend; deploys to Cloudflare Pages.
 
 ## Quality bar

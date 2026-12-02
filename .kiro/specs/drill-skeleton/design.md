@@ -24,7 +24,7 @@ export type SecretsMap = Record<string, string>;
 
 export interface Choice {
   label:    string;      // ≤ 60 chars; also checked for FK readability
-  next:     string;      // node ID or ending ID — present only on standard choices
+  next:     string;      // node ID or ending ID - present only on standard choices
   reveals?: string[];    // secret IDs; each must exist in drill.secrets
   catches?: string[];    // red-flag IDs
   misses?:  string[];    // red-flag IDs; standard choices only
@@ -35,7 +35,7 @@ export interface InspectChoice {
   inspect:  true;        // discriminant
   clue?:    string;      // optional hint text shown to the user
   catches?: string[];    // red-flag IDs caught by inspecting
-  // no 'next' — inspect choices do not navigate
+  // no 'next' - inspect choices do not navigate
 }
 
 export type AnyChoice = Choice | InspectChoice;
@@ -188,7 +188,7 @@ export interface ValidatorJsonOutput {
 - `secrets` replaces the old typed `RevealedInfo` enum. `infoRevealed` on `RunState` and `RunResult` is now `string[]` of secret IDs; `DebriefReport.infoRevealed` resolves each ID to its plain label via `drill.secrets`.
 - `haunting` is derived on every `applyChoice` call: `infoRevealed.length / Object.keys(drill.secrets).length`, clamped to `[0, 1]`. When `secrets` is empty the value is always `0`.
 - `appliedInspects` tracks which choice indices have been used as inspect choices within the current node visit. It is reset to `[]` whenever `currentNodeId` changes.
-- All fields are plain data — no classes, no methods. The engine, debrief, and progress modules are pure functions that accept and return these types.
+- All fields are plain data - no classes, no methods. The engine, debrief, and progress modules are pure functions that accept and return these types.
 - `EngineResult<T>` is a discriminated union: callers check `result.kind === "engine-error"` to handle errors without exceptions.
 - `Node` and `Ending` are intentionally separate records (not a union) so the validator and engine can look them up independently.
 
@@ -246,7 +246,7 @@ skeleton/src/
    c. Compute `totalSecrets = Object.keys(drill.secrets).length`; compute `haunting = totalSecrets > 0 ? newInfoRevealed.length / totalSecrets : 0`; clamp to `[0, 1]`.
    d. Reset `appliedInspects` to `[]` (node is changing).
    e. Determine `status`: if `choice.next` is a key in `drill.endings` → `"ended"`, else `"active"`.
-   f. Return new `RunState` (old state untouched — no mutation).
+   f. Return new `RunState` (old state untouched - no mutation).
 
 ### `exit(state: RunState, drill: Drill): EngineResult<RunState>`
 
@@ -261,7 +261,7 @@ skeleton/src/
 2. Look up `ending = drill.endings[state.currentNodeId]`. If absent → return `EngineError`.
 3. Return `RunResult` with `outcome`, accumulated arrays, `endingId`, and `haunting`.
 
-**Invariants** (each maps to a property-based test — see §6):
+**Invariants** (each maps to a property-based test - see §6):
 
 - `startRun` always produces a valid `RunState` for any structurally valid `Drill`.
 - `applyChoice` on a valid state with a valid non-inspect choice always produces a valid `RunState` (never throws, never mutates input).
@@ -296,7 +296,7 @@ Each rule is a pure function `(drill: Drill, raw: unknown) => ValidationError[]`
 11. checkExit          – if exit defined: exit.endings exists and has outcome "safe"
 ```
 
-### Reachability — BFS (rule 3, requirement R-31)
+### Reachability - BFS (rule 3, requirement R-31)
 
 ```
 visited = new Set<string>
@@ -314,7 +314,7 @@ unreachable = Object.keys(drill.nodes).filter(id => !visited.has(id))
 
 Report each unreachable node as a separate `ValidationError`.
 
-### Cycle-with-no-exit detection — reverse BFS (rule 4, requirement R-32)
+### Cycle-with-no-exit detection - reverse BFS (rule 4, requirement R-32)
 
 Preferred approach: perform a reverse-reachability pass from all ending nodes, traversing standard choice edges in reverse. Any non-terminal node not reached by that reverse pass cannot reach an ending → error. Inspect-choice edges are excluded.
 
@@ -383,13 +383,13 @@ Exported as a frozen array of the ten required entries (R-13). Each entry has `i
    - `"safe"` → positive, affirming sentence.
    - `"partial"` → neutral, encouraging sentence noting some flags were caught.
    - `"scammed"` → kind sentence noting it is practice and explaining what to watch for next time.
-3. For each ID in `result.flagsCaught`: look up in `flagMap`; build `DebriefCaughtItem`. If ID not found, use a placeholder (do not throw — R-44).
+3. For each ID in `result.flagsCaught`: look up in `flagMap`; build `DebriefCaughtItem`. If ID not found, use a placeholder (do not throw - R-44).
 4. For each ID in `result.flagsMissed`: look up in `flagMap`; build `DebriefMissedItem` with `tip = "Here's what to look for: " + flag.explanation`. If ID not found, use a placeholder.
 5. Resolve `infoRevealed`: for each secret ID in `result.infoRevealed`, look up its label in `drill.secrets`; produce `{ id, label }` pairs (use the ID as label if not found).
 6. Copy `haunting` from `result.haunting`.
 7. Return `DebriefReport` with `drillSources` copied from `drill.sources`.
 
-**Totality guarantee**: the function is wrapped so that any unexpected error (e.g. malformed taxonomy entry) is caught and a fallback `DebriefReport` is returned — never a thrown exception.
+**Totality guarantee**: the function is wrapped so that any unexpected error (e.g. malformed taxonomy entry) is caught and a fallback `DebriefReport` is returned - never a thrown exception.
 
 ---
 

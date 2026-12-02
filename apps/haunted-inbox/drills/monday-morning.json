@@ -90,7 +90,8 @@
           "misses": [
             "unusual-payment",
             "secrecy",
-            "urgency"
+            "urgency",
+            "spoofing"
           ]
         },
         {
@@ -258,7 +259,9 @@
           ],
           "misses": [
             "channel-switch",
-            "urgency"
+            "urgency",
+            "spoofing",
+            "unexpected-attachment"
           ]
         },
         {

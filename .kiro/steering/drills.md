@@ -18,7 +18,7 @@ fileMatchPattern: "**/drills/**/*.json"
 
 ## Companies and identities
 - All banks, retailers, and businesses must be fictional (e.g. "Maplewood Savings Bank", "BrightMart").
-- Government agencies (IRS, Social Security Administration, Medicare) may appear only as what an impostor *claims* to be — consistent with how official FTC/FBI/CISA alerts describe those impersonation scams.
+- Government agencies (IRS, Social Security Administration, Medicare) may appear only as what an impostor *claims* to be - consistent with how official FTC/FBI/CISA alerts describe those impersonation scams.
 - No real people, real phone numbers, or real email domains.
 
 ## Sources

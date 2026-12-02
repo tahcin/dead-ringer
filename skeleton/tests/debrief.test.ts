@@ -65,7 +65,7 @@ describe("debrief", () => {
     const drill = buildDrill();
     const result = buildRunResult({ outcome: "safe" });
     const report = debrief(result, drill, BASE_TAXONOMY);
-    expect(report.summary).toContain("Great");
+    expect(report.summary).toMatch(/safely/i);
   });
 
   it("scammed outcome should not start with 'You fell for' (R-45)", () => {
@@ -174,7 +174,7 @@ describe("debrief", () => {
     const drill = buildDrill();
     const result = buildRunResult({ outcome: "partial" });
     const report = debrief(result, drill, BASE_TAXONOMY);
-    expect(report.summary).toMatch(/caught some|good effort/i);
+    expect(report.summary).toMatch(/stopped it in time/i);
   });
 });
 

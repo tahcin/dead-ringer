@@ -4,13 +4,19 @@
   "audience": "older-adults",
   "channel": "call",
   "sources": [
-    { "label": "FTC: Tech support scams", "url": "https://consumer.ftc.gov/all-scams/tech-support-scams" }
+    {
+      "label": "FTC: Tech support scams",
+      "url": "https://consumer.ftc.gov/all-scams/tech-support-scams"
+    }
   ],
   "secrets": {
     "remote": "remote control of your computer",
     "card": "your credit card number"
   },
-  "exit": { "label": "Hang up", "endings": "hung-up" },
+  "exit": {
+    "label": "Hang up",
+    "endings": "hung-up"
+  },
   "nodes": {
     "ringing": {
       "content": {
@@ -21,41 +27,121 @@
         "voice": "male"
       },
       "choices": [
-        { "label": "Answer", "next": "alert" },
-        { "label": "Decline", "next": "declined" }
+        {
+          "label": "Answer",
+          "next": "alert"
+        },
+        {
+          "label": "Decline",
+          "next": "declined"
+        }
       ]
     },
     "alert": {
-      "content": { "mood": "warm" },
+      "content": {
+        "mood": "warm"
+      },
       "say": "Hello, this is Kevin from computer support. Our system shows your computer is sending out viruses. Hackers can see your bank details right now. Are you near your computer?",
       "choices": [
-        { "label": "Yes, I am. Is it bad?", "next": "install", "misses": ["urgency"] },
-        { "label": "Tech companies do not call people out of the blue.", "next": "called-out", "catches": ["authority-claim", "urgency"] }
+        {
+          "label": "Yes, I am. Is it bad?",
+          "next": "install",
+          "misses": [
+            "urgency",
+            "authority-claim"
+          ]
+        },
+        {
+          "label": "Tech companies do not call people out of the blue.",
+          "next": "called-out",
+          "catches": [
+            "authority-claim",
+            "urgency"
+          ]
+        }
       ]
     },
     "install": {
-      "content": { "mood": "warm" },
+      "content": {
+        "mood": "warm"
+      },
       "say": "Don't worry, I can fix it for you. Please go to the website I give you and download our helper app. Then read me the number it shows, so I can see your screen.",
       "choices": [
-        { "label": "Okay, it is downloading now.", "next": "fee", "reveals": ["remote"], "misses": ["channel-switch"] },
-        { "label": "I will not let a stranger control my computer.", "next": "refused-remote", "catches": ["channel-switch"] }
+        {
+          "label": "Okay, it is downloading now.",
+          "next": "fee",
+          "reveals": [
+            "remote"
+          ],
+          "misses": [
+            "channel-switch"
+          ]
+        },
+        {
+          "label": "I will not let a stranger control my computer.",
+          "next": "refused-remote",
+          "catches": [
+            "channel-switch"
+          ]
+        }
       ]
     },
     "fee": {
-      "content": { "mood": "urgent" },
+      "content": {
+        "mood": "urgent"
+      },
       "say": "I found twelve viruses. I can remove them all for a one-time fee of two hundred ninety nine dollars. Please read me your card number, and we will finish in five minutes.",
       "choices": [
-        { "label": "Fine, here is my card number.", "next": "paid", "reveals": ["card"], "misses": ["unusual-payment"] },
-        { "label": "No. I am turning the computer off.", "next": "unplugged", "catches": ["unusual-payment"] }
+        {
+          "label": "Fine, here is my card number.",
+          "next": "paid",
+          "reveals": [
+            "card"
+          ],
+          "misses": [
+            "unusual-payment"
+          ]
+        },
+        {
+          "label": "No. I am turning the computer off.",
+          "next": "unplugged",
+          "catches": [
+            "unusual-payment"
+          ]
+        }
       ]
     }
   },
   "endings": {
-    "declined": { "terminal": true, "outcome": "safe", "debrief": "You let it ring. Real tech companies do not call you out of the blue about viruses." },
-    "called-out": { "terminal": true, "outcome": "safe", "debrief": "Exactly. Real tech companies never call to say your computer has a problem. If you are worried, ask someone you trust to look." },
-    "refused-remote": { "terminal": true, "outcome": "safe", "debrief": "Good. Giving a stranger remote control of your computer is how these scams start. You kept them out." },
-    "unplugged": { "terminal": true, "outcome": "partial", "debrief": "You kept your money. They did get into your computer, so have someone you trust run a real security scan and change your passwords." },
-    "paid": { "terminal": true, "outcome": "scammed", "debrief": "This one got through. Call your card company now to stop the charge, and have someone you trust check the computer." },
-    "hung-up": { "terminal": true, "outcome": "safe", "debrief": "You hung up. When an unexpected caller wants your computer or your card, that is always the right move." }
+    "declined": {
+      "terminal": true,
+      "outcome": "safe",
+      "debrief": "You let it ring. Real tech companies do not call you out of the blue about viruses."
+    },
+    "called-out": {
+      "terminal": true,
+      "outcome": "safe",
+      "debrief": "Exactly. Real tech companies never call to say your computer has a problem. If you are worried, ask someone you trust to look."
+    },
+    "refused-remote": {
+      "terminal": true,
+      "outcome": "safe",
+      "debrief": "Good. Giving a stranger remote control of your computer is how these scams start. You kept them out."
+    },
+    "unplugged": {
+      "terminal": true,
+      "outcome": "partial",
+      "debrief": "You kept your money. They did get into your computer, so have someone you trust run a real security scan and change your passwords."
+    },
+    "paid": {
+      "terminal": true,
+      "outcome": "scammed",
+      "debrief": "This one got through. Call your card company now to stop the charge, and have someone you trust check the computer."
+    },
+    "hung-up": {
+      "terminal": true,
+      "outcome": "safe",
+      "debrief": "You hung up. When an unexpected caller wants your computer or your card, that is always the right move."
+    }
   }
 }

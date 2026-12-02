@@ -33,7 +33,7 @@ Scope: `skeleton/` package only. The two apps (`apps/last-call`, `apps/haunted-i
 
 ---
 
-## 3. Engine — pure state machine
+## 3. Engine - pure state machine
 
 **US-3** As an app developer I want a pure, deterministic state-machine API so that I can drive a drill session without any framework coupling or hidden side effects.
 
@@ -53,7 +53,7 @@ Scope: `skeleton/` package only. The two apps (`apps/last-call`, `apps/haunted-i
 
 ---
 
-## 4. Validator — drill file checker
+## 4. Validator - drill file checker
 
 **US-4** As a drill author I want a command-line validator that catches every structural error before I commit so that broken drills never reach production.
 

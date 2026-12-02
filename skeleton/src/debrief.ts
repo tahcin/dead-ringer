@@ -9,7 +9,7 @@ import type {
 
 /**
  * Produce a plain-language debrief report for a completed run.
- * Never throws — wraps in try/catch for totality guarantee.
+ * Never throws: wraps in try/catch for the totality guarantee.
  */
 export function debrief(
   result: RunResult,
@@ -64,7 +64,7 @@ export function debrief(
   } catch {
     // Fallback debrief on any unexpected error
     return {
-      summary: "Thank you for practicing. Keep learning about scams to stay safe.",
+      summary: "Thanks for practising. The red flags below are the ones to remember.",
       outcome: result.outcome,
       haunting: result.haunting,
       caughtItems: [],
@@ -81,15 +81,15 @@ export function debrief(
 function generateSummary(outcome: string): string {
   switch (outcome) {
     case "safe":
-      return "Great work! You handled that safely. You recognized the red flags and didn't give away any information.";
+      return "You got through that one safely, and the caller got nothing from you.";
     case "partial":
-      return "Good effort. You caught some red flags, but there's always more to learn. Keep practicing.";
+      return "You stopped it in time, but a few red flags slipped past you along the way. They are listed below.";
     case "scammed":
-      return "It happens to everyone. This was practice, so now you know what to watch for next time. Here's what gave you away:";
+      return "This one got through, which is exactly why we practise. Here is what to watch for next time.";
     case "auto":
       // This should not happen since auto is computed by endRun
-      return "Thank you for practicing. Keep learning about scams to stay safe.";
+      return "Thanks for practising. The red flags below are the ones to remember.";
     default:
-      return "Thank you for practicing. Keep learning about scams to stay safe.";
+      return "Thanks for practising. The red flags below are the ones to remember.";
   }
 }

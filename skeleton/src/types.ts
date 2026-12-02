@@ -16,7 +16,7 @@ export interface DrillSource {
 /** Secrets map: id → plain label (e.g. { code: "the code we texted you" }) */
 export type SecretsMap = Record<string, string>;
 
-/** A standard navigating choice — always has `next`. */
+/** A standard navigating choice, which always has `next`. */
 export interface Choice {
   label: string; // ≤ 60 chars
   next: string; // node ID or ending ID
@@ -25,7 +25,7 @@ export interface Choice {
   misses?: string[]; // red-flag IDs
 }
 
-/** An inspect choice — does NOT navigate; may reveal a clue and catch flags. */
+/** An inspect choice: does NOT navigate, may reveal a clue and catch flags. */
 export interface InspectChoice {
   label: string; // ≤ 60 chars
   inspect: true; // discriminant
