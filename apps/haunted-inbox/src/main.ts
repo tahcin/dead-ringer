@@ -88,11 +88,20 @@ function renderHome(): void {
     h(
       'main',
       { class: 'hi-home' },
-      h('h1', {}, 'One of these emails wants your money. Find it before it finds you.'),
+      h(
+        'div',
+        { class: 'hi-hero' },
+        h(
+          'div',
+          {},
+          h('h1', {}, 'Some of these emails are scams, and your job this morning is to work out which ones.'),
       h(
         'p',
         { class: 'hi-lead' },
-        'Work through a short inbox shift at a small office. Some emails are genuine. Check senders, look where links really go, report what is fake, and see what you caught at the end. Nothing leaves your browser.',
+        "You're opening the inbox at a small design studio. Some of the emails are real and some aren't, so click a sender to see the real address and hover a button to see where it goes before you deal with each one. At the end you'll see what you caught, and nothing you do here leaves your browser.",
+          ),
+        ),
+        h('img', { class: 'hi-hero__shot', src: `${import.meta.env.BASE_URL}inbox-shot.png`, alt: 'The fake CEO email from the Monday shift, with the real gmail address revealed as a clue', width: '858', height: '512' }),
       ),
       h(
         'ul',
@@ -118,8 +127,8 @@ function renderHome(): void {
         'section',
         { class: 'hi-how' },
         h('div', {}, h('h2', {}, 'Click the sender'), h('p', {}, 'See the real address behind the display name.')),
-        h('div', {}, h('h2', {}, 'Hover the link'), h('p', {}, 'Before you click, see where it really goes.')),
-        h('div', {}, h('h2', {}, 'Report or act'), h('p', {}, 'Every choice is scored against the same red flags the FTC and CISA publish.')),
+        h('div', {}, h('h2', {}, 'Tap or hover the button'), h('p', {}, 'See where it really goes before you click it.')),
+        h('div', {}, h('h2', {}, 'Report or act'), h('p', {}, 'Each red flag comes from an FTC or CISA alert, and the debrief links to the page.')),
       ),
     ),
     footer(),
@@ -220,7 +229,6 @@ function playShift(drill: Drill): void {
       'div',
       { class: 'hi-meter', 'aria-label': `${revealed.size} of ${secretIds.length} things taken from you` },
       h('span', { class: 'dr-meta' }, `Taken from you ${revealed.size}/${secretIds.length}`),
-      h('span', { class: 'hi-meter__cells' }, secretIds.map((id) => h('span', { class: `hi-cell ${revealed.has(id) ? 'is-out' : ''}`, title: drill.secrets[id] ?? id }))),
     );
 
     const reader = content.kind === 'email' ? renderEmail(nodeId, node.choices, content) : renderPage(node.choices, content);
@@ -256,7 +264,7 @@ function playShift(drill: Drill): void {
     const attachSeen = t.attachment !== undefined && clues.has(`${nodeId}:${t.attachment}`);
     const used = new Set(state.appliedInspects);
     const targeted = new Set([t.sender, t.link, t.attachment].filter((x) => x !== undefined));
-    const status = h('div', { class: 'hi-status dr-meta', 'aria-live': 'polite' });
+    const status = h('div', { class: 'hi-status', 'aria-live': 'polite' }, linkSeen && c.button ? c.button.real : '');
 
     const sender = h(
       'button',
@@ -278,7 +286,7 @@ function playShift(drill: Drill): void {
             type: 'button',
             onmouseenter: () => { status.textContent = c.button!.real; inspectOnce(t.link); },
             onfocus: () => { status.textContent = c.button!.real; },
-            onmouseleave: () => { status.textContent = ''; },
+            onmouseleave: () => { if (!linkSeen) status.textContent = ''; },
             onclick: () => { if (t.open !== undefined) choose(t.open); },
           },
           c.button.text,
@@ -291,7 +299,8 @@ function playShift(drill: Drill): void {
       h('h1', { tabindex: '-1' }, c.subject),
       h('div', { class: 'hi-reader__meta' }, sender, h('span', { class: 'dr-meta' }, `To: you · ${c.time}`)),
       clueFor(nodeId, t.sender),
-      h('div', { class: 'hi-body' }, c.body.map((p) => h('p', {}, p)), linkBtn, linkSeen ? null : null),
+      h('div', { class: 'hi-body' }, c.body.map((p) => h('p', {}, p)), linkBtn),
+      c.button ? status : null,
       clueFor(nodeId, t.link),
       c.attachment
         ? h(
@@ -331,7 +340,6 @@ function playShift(drill: Drill): void {
           }),
         ),
       ),
-      status,
     );
   }
 
@@ -378,7 +386,7 @@ function mergeFlags(report: DebriefReport): DebriefReport {
 const HEADLINES: Record<string, string> = {
   safe: 'Clean shift. Nothing got out.',
   partial: 'Close call. Nothing was taken, but some traps slipped past.',
-  scammed: 'Something got out. That is what the drill is for.',
+  scammed: "Something got out this time, which is fine, because that's exactly what a drill is for.",
 };
 
 function renderDebrief(drill: Drill, report: DebriefReport, actions: Action[]): void {

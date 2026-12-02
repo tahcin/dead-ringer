@@ -131,7 +131,7 @@
           ]
         },
         {
-          "label": "Keep my password",
+          "label": "Click the button",
           "next": "signin"
         },
         {

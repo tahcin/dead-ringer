@@ -96,12 +96,15 @@ function toggle(label: string, hint: string, p: { get(): boolean; set(v: boolean
     'button',
     { class: 'lc-toggle', role: 'switch', 'aria-checked': String(p.get()), type: 'button' },
     h('span', { class: 'lc-toggle__text' }, h('strong', {}, label), h('span', {}, hint)),
+    h('span', { class: 'lc-toggle__state', 'aria-hidden': 'true' }, p.get() ? 'On' : 'Off'),
     h('span', { class: 'lc-toggle__track', 'aria-hidden': 'true' }, h('span', { class: 'lc-toggle__thumb' })),
   );
   btn.addEventListener('click', () => {
     const v = !p.get();
     p.set(v);
     btn.setAttribute('aria-checked', String(v));
+    const st = btn.querySelector('.lc-toggle__state');
+    if (st) st.textContent = v ? 'On' : 'Off';
     after?.();
   });
   return btn;
@@ -125,7 +128,6 @@ function renderHome(): void {
           { class: 'lc-card__index' },
           h('span', { class: 'dr-meta' }, `Based on ${source}`),
         ),
-        h('span', { class: 'lc-card__avatar' }, icon(ICON_PHONE)),
         h(
           'span',
           { class: 'lc-card__body' },
@@ -161,9 +163,9 @@ function renderHome(): void {
       h(
         'section',
         { class: 'lc-settings', 'aria-label': 'Settings' },
-        toggle('Caller speaks out loud', 'Words are always shown on screen too', voicePref),
-        toggle('Slower voice', 'The caller talks more slowly', slowPref),
-        toggle('Larger text', 'Makes all the words bigger', largePref, applyTextSize),
+        toggle('Caller speaks', 'The words stay on screen', voicePref),
+        toggle('Slower voice', 'The caller speaks slowly', slowPref),
+        toggle('Larger text', 'All the words get bigger', largePref, applyTextSize),
       ),
       h(
         'section',
@@ -172,7 +174,7 @@ function renderHome(): void {
         h(
           'p',
           {},
-          'Send them this page and try one call together. Talk about the moment it felt real. Agreeing on a family password, and that anyone can hang up and call back, is the best protection the FTC suggests.',
+          'Send them this page and try one call together, then talk about the moment it started to feel real. The FTC suggests slowing down, hanging up and calling back on a number you already know, and checking with another family member before sending anyone money.',
         ),
         shareButton(),
       ),
@@ -416,7 +418,7 @@ function mergeFlags(report: DebriefReport): DebriefReport {
 // ── Debrief ────────────────────────────────────────────────────────────────
 const HEADLINES: Record<string, string> = {
   safe: 'You hung up on a scammer.',
-  partial: 'Close call. You stopped them in time.',
+  partial: 'Close call. They got a little, but you stopped before the part that matters.',
   scammed: 'This one got through, and that is why we practise.',
 };
 
@@ -432,7 +434,6 @@ function renderDebrief(drill: Drill, report: DebriefReport, endingId: string, tr
       'main',
       { class: `lc-debrief lc-debrief--${report.outcome}` },
       h('a', { class: 'lc-back', href: '#/' }, icon(ICON_BACK), 'All calls'),
-      h('p', { class: `lc-badge lc-badge--${report.outcome}` }, OUTCOME_WORDS[report.outcome]),
       h('h1', {}, HEADLINES[report.outcome]),
       h('p', { class: 'lc-lead' }, ending?.debrief ?? report.summary),
       report.caughtItems.length

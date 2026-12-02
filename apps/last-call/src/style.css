@@ -8,8 +8,8 @@ body {
   min-height: 100dvh;
   /* The haunting: a dot matrix that fills in as the caller learns more about you. */
   background-color: var(--ground);
-  background-image: radial-gradient(circle at center, rgba(242, 241, 236, calc(0.03 + var(--haunt) * 0.16)) 1.2px, transparent 1.6px);
-  background-size: calc(22px - var(--haunt) * 10px) calc(22px - var(--haunt) * 10px);
+  background-image: radial-gradient(circle at center, rgba(242, 241, 236, calc(0.04 + var(--haunt) * 0.34)) calc(1.1px + var(--haunt) * 0.9px), transparent calc(1.6px + var(--haunt) * 1px));
+  background-size: calc(22px - var(--haunt) * 12px) calc(22px - var(--haunt) * 12px);
   transition: background-size .8s ease;
 }
 
@@ -36,7 +36,7 @@ body {
 .lc-cards { list-style: none; margin: 0 0 48px; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
 .lc-card {
   position: relative;
-  display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: start;
+  display: grid; grid-template-columns: 1fr; gap: 6px; align-items: start;
   min-height: 100%; padding: 26px 24px 28px;
   border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
   text-decoration: none; transition: background .15s ease;
@@ -48,8 +48,9 @@ body {
 .lc-card__caller { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--bone-3); }
 .lc-card__title { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
 .lc-card__summary { color: var(--bone-2); font-size: 1rem; }
-.lc-card__go { grid-column: 2; margin-top: 14px; font-weight: 600; color: var(--accent); }
-.lc-card .lc-badge { grid-column: 2; justify-self: start; margin-top: 14px; }
+.lc-card__go { grid-column: 1 / -1; justify-self: start; margin-top: 18px; display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; background: var(--accent); color: var(--accent-ink); font-weight: 620; }
+.lc-card:hover .lc-card__go { background: #ff7f33; }
+.lc-card .lc-badge { grid-column: 1 / -1; justify-self: start; margin-top: 18px; }
 
 .lc-badge {
   display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px;
@@ -70,8 +71,9 @@ body {
 .lc-toggle__text { display: grid; gap: 2px; }
 .lc-toggle__text strong { font-weight: 600; }
 .lc-toggle__text span { color: var(--bone-3); font-size: 0.85rem; }
-.lc-toggle__track { flex: none; width: 52px; height: 30px; border: 1px solid var(--rule-strong); position: relative; transition: background .15s; }
-.lc-toggle__thumb { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; background: var(--bone-3); transition: transform .15s, background .15s; }
+.lc-toggle__track { flex: none; width: 52px; height: 30px; border-radius: 999px; border: 1px solid var(--rule-strong); position: relative; transition: background .15s; }
+.lc-toggle__thumb { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--bone-3); transition: transform .15s, background .15s; }
+.lc-toggle__state { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; color: var(--bone-3); min-width: 2.2em; text-align: right; }
 .lc-toggle[aria-checked='true'] .lc-toggle__track { background: var(--accent); border-color: var(--accent); }
 .lc-toggle[aria-checked='true'] .lc-toggle__thumb { transform: translateX(22px); background: var(--accent-ink); }
 
@@ -84,7 +86,7 @@ body {
 .lc-foot p { max-width: 70ch; margin: 0; }
 
 /* Call column */
-.lc-call, .lc-debrief { max-width: 620px; margin: 0 auto; padding: 20px 0 40px; }
+.lc-call, .lc-debrief { max-width: 660px; margin: 0 auto; padding: 20px 20px 40px; background: var(--ground); }
 .lc-back { display: flex; width: max-content; align-items: center; gap: 6px; color: var(--bone-3); text-decoration: none; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; min-height: 44px; }
 .lc-back:hover { color: var(--bone); }
 
@@ -111,20 +113,20 @@ body {
 /* In call */
 .lc-callbar { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; padding: 8px 0 20px; border-bottom: 1px solid var(--rule); }
 .lc-callbar__name { margin: 0; font-weight: 650; font-size: 1.15rem; letter-spacing: -0.02em; }
-.lc-callbar__time { margin: 0; font-family: var(--mono); color: var(--bone-3); font-size: 0.85rem; }
+.lc-callbar__time { margin: 0; font-family: var(--mono); color: var(--bone-2); font-size: 0.95rem; }
 .lc-known { justify-self: end; text-align: right; }
 .lc-known__label { margin: 0 0 8px; }
 .lc-known__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
-.lc-secret { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; font-size: 0.78rem; color: var(--bone-3); border: 1px dashed var(--rule-strong); }
+.lc-secret { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; font-size: 0.85rem; color: var(--bone-3); border: 1px dashed var(--rule-strong); }
 .lc-secret svg { width: 14px; height: 14px; }
 .lc-secret.is-out { color: var(--accent-ink); background: var(--accent); border: 1px solid var(--accent); }
 
 .lc-transcript { display: grid; gap: 14px; padding: 28px 0; min-height: 220px; align-content: end; }
 .lc-line { margin: 0; max-width: 92%; line-height: 1.4; }
-.lc-line--them { color: var(--bone-3); font-size: 1rem; }
+.lc-line--them { color: rgba(242, 241, 236, 0.7); font-size: 1.05rem; }
 .lc-line--them.is-current { color: var(--bone); font-size: 1.45rem; font-weight: 520; letter-spacing: -0.015em; padding-left: 16px; border-left: 3px solid var(--accent); }
 .lc-line--you { justify-self: end; text-align: right; color: var(--bone-2); font-size: 1rem; }
-.lc-line--you::before { content: 'You: '; font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; color: var(--bone-3); }
+.lc-line--you::before { content: 'You said: '; color: var(--bone-3); }
 .lc-line--note { display: flex; gap: 10px; align-items: flex-start; font-size: 1rem; color: var(--bone); padding: 12px 14px; border: 1px solid var(--rule-strong); background: var(--panel); max-width: 100%; }
 .lc-line--note svg { flex: none; margin-top: 2px; width: 18px; height: 18px; }
 
@@ -137,6 +139,8 @@ body {
   font-size: 1.05rem; font-weight: 520; cursor: pointer; transition: border-color .15s, background .15s;
 }
 .lc-choice:hover { border-color: var(--bone); background: var(--panel-2); }
+.lc-choice:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.lc-choice:focus:not(:focus-visible) { outline: none; }
 .lc-choice--inspect { background: transparent; border-style: dashed; color: var(--bone-2); }
 .lc-choice--inspect svg { width: 20px; height: 20px; flex: none; }
 .lc-choice[disabled] { opacity: .45; cursor: default; }

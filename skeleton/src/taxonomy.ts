@@ -23,12 +23,12 @@ export const BASE_TAXONOMY: readonly RedFlag[] = Object.freeze([
     id: "unusual-payment",
     name: "A strange way to pay",
     explanation:
-      "They want gift cards, a wire transfer, crypto or a payment app, or a new bank account. Real banks, courts and agencies never ask for money that way.",
+      "They want gift cards, a wire transfer, crypto or a payment app, or a new bank account. Real banks, courts and agencies never ask you to pay in gift cards or crypto, or to move your money to a new account to keep it safe.",
     source: "https://consumer.ftc.gov/gift-card-scams",
   },
   {
     id: "emotional-manipulation",
-    name: "Fear or love used as a lever",
+    name: "Using fear or love to rush you",
     explanation:
       "A crying relative or a scary threat is meant to make you act before you think. A familiar voice can be faked, so it proves nothing on its own.",
     source: "https://consumer.ftc.gov/all-scams/family-emergency-scams",

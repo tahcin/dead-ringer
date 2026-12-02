@@ -15,7 +15,6 @@
   <link rel="stylesheet" href="/site.css" />
 </head>
 <body>
-  <div class="grid-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 
   <header class="top wrap">
     <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Dead Ringer</a>
@@ -30,24 +29,22 @@
     <section class="hero wrap">
       <div class="hero-copy">
         <h1>Fire drills for&nbsp;scams.</h1>
-        <p class="lead">Most people know you should never read a bank code to a caller, but when a calm voice from "the fraud team" says your savings are being drained right now, that knowledge goes out of the window. Dead Ringer lets you live through that moment somewhere it can't hurt you, and then shows you which red flags you caught and which ones slipped past.</p>
+        <p class="lead">Everyone knows not to read a bank code to a caller, until a calm voice says the money is leaving right now. Dead Ringer lets you live through that moment where it can't hurt you.</p>
         <div class="actions">
           <a class="btn btn-accent" href="/last-call/">Take a practice call</a>
           <a class="btn" href="/haunted-inbox/">Open the haunted inbox</a>
         </div>
       </div>
-      <dl class="spec" aria-label="Project facts">
-        <div><dt>Event</dt><dd>Kiroween 2026</dd></div>
-        <div><dt>Category</dt><dd>Skeleton Crew</dd></div>
-        <div><dt>Build</dt><dd>1 skeleton, 2 apps</dd></div>
-        <div><dt>Runs on</dt><dd>Any browser, no account</dd></div>
-        <div><dt>Data sent</dt><dd>None</dd></div>
-        <div><dt>Built with</dt><dd>Kiro CLI, specs, hooks</dd></div>
-      </dl>
       <figure class="hero-fig">
         <canvas id="hero" aria-label="A black rotary telephone with an orange dial, turning slowly in the dark and ringing now and then"></canvas>
         <img class="hero-still" src="/hero.png" alt="" aria-hidden="true" />
       </figure>
+      <dl class="spec" aria-label="Project facts">
+        <div><dt>Category</dt><dd>Kiroween 2026, Skeleton Crew</dd></div>
+        <div><dt>Build</dt><dd>1 skeleton, 2 apps</dd></div>
+        <div><dt>Runs on</dt><dd>A browser, no account</dd></div>
+        <div><dt>Data sent</dt><dd>None</dd></div>
+      </dl>
     </section>
 
     <section class="figures wrap" aria-label="Why this matters">
@@ -62,8 +59,8 @@
         <p class="meta"><a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf">Source: FBI IC3 2025 report, 201,266 complaints</a></p>
       </div>
       <div class="fig">
-        <p class="fig-num">1 in 3</p>
-        <p class="fig-label">fraud reports to the FTC in 2025 were about someone pretending to be a bank, a business, an agency or a relative</p>
+        <p class="fig-num">~1 in 3</p>
+        <p class="fig-label">fraud reports to the FTC in 2025, nearly one in three, were about someone pretending to be a bank, a business, an agency or a relative</p>
         <p class="meta"><a href="https://www.ftc.gov/news-events/news/press-releases/2026/06/ftc-data-show-people-reported-losing-3-point-5-billion-imposter-scams-2025">Source: FTC press release, June 2026</a></p>
       </div>
     </section>
@@ -71,21 +68,19 @@
     <section class="apps wrap" aria-label="The two apps">
       <article class="app">
         <div class="app-head">
-          <span class="meta">apps/last-call</span>
-          <span class="meta">For older adults and their families</span>
+                    <span class="meta">For older adults and their families</span>
         </div>
         <h2>Last Call</h2>
-        <p>Your phone rings and a pretend scammer talks to you out loud (in your browser's own voice, with big captions for anyone who can't hear it), and you pick what to say back. The hang-up button never goes away, and the screen slowly fills with static as the caller learns more about you, so you can feel it going wrong before the debrief tells you why.</p>
+        <p>A pretend scammer calls and talks to you out loud, you choose what to say back, and the hang-up button never goes away.</p>
         <a class="shot" href="/last-call/"><img src="/shots/last-call.png" alt="Last Call in progress: the bank's fraud team asks for a code, with big reply buttons and an orange hang up bar" loading="lazy" /></a>
         <a class="btn btn-accent" href="/last-call/">Take a practice call</a>
       </article>
       <article class="app">
         <div class="app-head">
-          <span class="meta">apps/haunted-inbox</span>
-          <span class="meta">For small offices with no security team</span>
+                    <span class="meta">For small offices with no security team</span>
         </div>
         <h2>Haunted Inbox</h2>
-        <p>A Monday inbox at a small design studio, where two emails are genuine and three want a password, gift cards or the next supplier payment. You can click the sender to see the real address, hover a button to see where it really goes, and then deal with each email, and at the end you get a message by message account of what you did.</p>
+        <p>Five emails at a small studio, and three of them want a password, gift cards or the next supplier payment.</p>
         <a class="shot" href="/haunted-inbox/"><img src="/shots/haunted-inbox.png" alt="Haunted Inbox: a fake CEO email asking for gift cards, with the real gmail address revealed as a clue" loading="lazy" /></a>
         <a class="btn" href="/haunted-inbox/">Open the haunted inbox</a>
       </article>
@@ -107,7 +102,7 @@
     <section class="kiro wrap" aria-labelledby="kiro-title">
       <div class="section-head">
         <h2 id="kiro-title">Clone it and Kiro already knows how to write a new drill</h2>
-        <p>The template comes with its own .kiro folder, so you can hand Kiro this month's FTC alert and get a new drill back, and the hooks won't let it stop until every path ends, every red flag is real and every line is plain enough to read out loud.</p>
+        <p>The template comes with its own .kiro folder, so you can hand Kiro this month's FTC alert and get a new drill back, and the hooks won't let it stop until the validator passes.</p>
       </div>
       <div class="kiro-grid">
         <div><span class="meta">.kiro/agents</span><h3>drill-writer</h3><p>A custom agent that reads an official alert and writes a new drill for either app.</p></div>
@@ -120,7 +115,7 @@
 
   <footer class="foot wrap">
     <p>Banks, companies and people in the drills are made up. Every drill is based on public guidance from the FTC, FBI, CISA or the SSA Office of the Inspector General. If you think you have been scammed, report it at <a href="https://reportfraud.ftc.gov/">ReportFraud.ftc.gov</a>.</p>
-    <p class="meta">Dead Ringer · MIT licence · Built for Kiroween 2026 by Team Solus</p>
+    <p class="meta">Dead Ringer · MIT licence · Built for Kiroween 2026 by Tahcin Sarwar (Team Solus)</p>
   </footer>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
   <script type="module">
