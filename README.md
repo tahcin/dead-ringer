@@ -5,7 +5,7 @@
 Dead Ringer is a skeleton template for scam fire drills, and two apps I built on top of it. **Last Call** is a pretend scam phone call for older adults, where a caller talks to you out loud and you decide what to say back. **Haunted Inbox** is a Monday morning inbox at a small office, where three of the five emails are trying to take a password, gift cards or a supplier payment.
 
 - Live: **https://deadringer.tahcin.tech** (Last Call at [/last-call/](https://deadringer.tahcin.tech/last-call/), Haunted Inbox at [/haunted-inbox/](https://deadringer.tahcin.tech/haunted-inbox/))
-- Demo video: _link added on submission_
+- Demo video: https://youtu.be/X49eGRRd2Vk
 - Built for Kiroween 2026, Skeleton Crew category, with Kiro CLI (how I used it is in [docs/kiro.md](docs/kiro.md))
 
 ## Why I built it
